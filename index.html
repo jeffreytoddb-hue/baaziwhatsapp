@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Self-hosted WA Link</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="builder-card">
+        <div class="notice" id="planNotice">
+          <span>🙈</span>
+          <p>There are no links available in your plan. <strong>Buy links</strong></p>
+        </div>
+
+        <h1>Create a Premium wa.link</h1>
+
+        <form id="waForm" novalidate>
+          <input type="hidden" id="editingId" />
+
+          <label class="field">
+            <span>Username</span>
+            <div class="username-wrap">
+              <input id="username" type="text" placeholder="username" minlength="3" maxlength="30" required />
+              <button type="button" class="check-btn" id="checkUsername" aria-label="Check username">🔎</button>
+            </div>
+            <small class="hint">Preview: <span id="slugPreview">yourdomain.com/username</span></small>
+          </label>
+
+          <div class="row">
+            <label class="field">
+              <span>Country</span>
+              <select id="countryCode">
+                <option value="91" selected>🇮🇳 India (+91)</option>
+                <option value="1">🇺🇸 United States (+1)</option>
+                <option value="44">🇬🇧 United Kingdom (+44)</option>
+                <option value="971">🇦🇪 UAE (+971)</option>
+                <option value="966">🇸🇦 Saudi Arabia (+966)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Phone number</span>
+              <input id="phone" type="tel" inputmode="numeric" placeholder="9876543210" required />
+            </label>
+          </div>
+
+          <fieldset class="field radio-group">
+            <legend>Link type</legend>
+            <label><input type="radio" name="linkType" value="chat" checked /> Chat</label>
+            <label><input type="radio" name="linkType" value="catalog" /> Catalog</label>
+          </fieldset>
+
+          <label class="field">
+            <span>User message</span>
+            <div class="emoji-row">
+              <button type="button" id="addEmoji">😀 Add emoji</button>
+            </div>
+            <textarea id="message" placeholder="Hi! I am interested in your service."></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="primary" id="submitBtn">Create Walink</button>
+            <button type="button" class="secondary" id="resetBtn">Reset</button>
+          </div>
+          <p id="errorMsg" class="error" role="alert"></p>
+        </form>
+
+        <section class="result" id="resultSection" hidden>
+          <h2>Your generated link</h2>
+          <input id="generatedLink" readonly />
+          <div class="result-actions">
+            <button id="copyBtn" type="button">Copy</button>
+            <a id="openBtn" href="#" target="_blank" rel="noopener">Open</a>
+          </div>
+        </section>
+      </section>
+
+      <section class="premium-panel">
+        <h2>Let's make your customers reach you faster than ever!</h2>
+        <p>With <strong>Walink Premium</strong> pay just <strong>USD $6/link per year</strong> and get access to:</p>
+        <ul>
+          <li>Branded links (yourdomain.com/YourBrand) 👍</li>
+          <li>Edit phone, url and custom message 👍</li>
+          <li>Clicks analytics 👍</li>
+          <li>Appear in search results 👍</li>
+          <li>WhatsApp catalog links 👍</li>
+          <li>Access to Multilink page 👍</li>
+          <li>Access to Multiagent service 👍</li>
+          <li>And more...</li>
+        </ul>
+      </section>
+    </main>
+
+    <section class="table-card">
+      <div class="table-head">
+        <h2>Saved links & analytics</h2>
+        <input id="searchInput" type="text" placeholder="Search slug..." />
+      </div>
+      <div id="tableWrap"></div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
